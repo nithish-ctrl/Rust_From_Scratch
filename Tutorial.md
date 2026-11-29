@@ -1054,3 +1054,26 @@ let some_char = Some('e');
 let absent_number: Option<i32> = None;
 ```
 The compiler can infer the type from the data we pass into them but we need to mention the type if we are gonna pass None into a variant. 
+Also Option(T) and T are not the same type where T is any type. So basically we have to convert an Option<T> to a T type before we can perform T operations with it. This prevents assumption that something is null when it is not. So everywhere the type is not Option<T>, we can safely assume that its not null. And whenever we use Option<T> for null values we need to handle the null case. Option<T> has a large number of methods that are useful. So to use Option<T> value, we have to code to handle each variant. To run something when its T and something to run when its None value. 
+
+The match expression is a control flow construct that does just this when used with enums: It will run different code depending on which variant of the enum it has, and that code can use the data inside the matching value. 
+
+#### Match Control Flow Construct
+Match is a control flow construct that allows us to compare a value against a series of patterns and then execute code based on which pattern matches. Patterns can be made up of literal values, variable names, wildcards, and many other things. Patterns flowing into match, will execute the first code block that fits. 
+``` rust
+enum Coin {
+    Penny, 
+    Nickel,
+    Dime, 
+    Quarter,
+}
+
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => 1,
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}
+```
