@@ -1077,3 +1077,182 @@ fn value_in_cents(coin: Coin) -> u8 {
     }
 }
 ```
+Match has two arms : Pattern and Code. The first arm here has a pattern and the "=>" operator which separates the pattern and the code to run. The code in this case is just a number but they could be anything and each arm are separated from each other by a comma. 
+We can use curly braces on the code part if its multiple lines of code. 
+
+#### Patterns that bind to values
+Match can bind the parts of the values that match the pattern, this is how we extract values out of enum variants. We can make the variabt if enum hold data. 
+
+``` rust
+#[derive(Debug)]
+enum PokemonCard {
+    Normal, 
+    Rare,
+    Epic, 
+    Legendary,
+}
+
+enum Cartoon {
+    Beyblade,
+    Pokemon(PokemonCard),
+}
+
+fn Cartoon_value(cartoon : Cartoon) {
+    match card {
+        Cartoon::Beyblade => 10,
+        Cartoon::Pokemon(pokecard) => {
+            println!("Pokemon cards from {pokecard:?}!");
+        }
+    }
+}
+```
+
+#### Option<T> match Pattern
+We can handle Option<T> using match. Instead of comparing pokemon cards, we will compare the variants of Option<T>. 
+``` rust
+fn plus_one(x: Option<i32>) -> Option<i32> {
+    match x {
+        None => None,
+        Some(i) => Some(i+1),
+    }
+}
+
+let five = Some(5);
+let six = plus_one(five);
+let none = plus_one(None);
+```
+
+#### Matches are exhaustive 
+The arm's patterns must cover all possibilities. If we remove the None variant in the match above and try to run it, it wont work because we have not considered all the variants. Matches in Rust are exhaustive: We must consider every last possibility in order for the code to be valid. 
+
+#### Catch-All Patterns and the_Placeholder
+Using enums, we can also take special actions for a few particular values, but for all other values take one defau;t action. 
+``` rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat();
+    7 => remove_fancy_hat();
+    other => move_player(other);
+}
+
+fn add_fancy_hat() {}
+fn remove_fancy_hat() {}
+fn move_player(num_spaces: u8) {}
+```
+Every pther possible value, the pattern is the variable we've chosen to name other. The code that runs for the other arm uses the variable by passing it to the move_player function. The catch-all pattern meets the requirement that match must be exhaustive. We have to catch-all arm last because the patterns are evaluated in order. If we put catch-all arm before, other arms would never run, so rust will warn us. 
+Rust also has a pattern we can use for catch-all, '_' is a special pattern that matches any value and does not bind to that value. 
+``` rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat() {}
+    7 => remove_fancy_hat() {}
+    _ => reroll(),
+}
+
+fn add_fancy_hat(){}
+fn remove_fancy_hat() {}
+fn reroll() {}
+```
+Similarly, we can also express using the unit value (the empty tuple type). By this, we tell rust that does not need to run any code in case the patterns dont match. 
+``` rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat(),
+    7 => remove_fancy_hat(),
+    _ => (),
+}
+```
+
+#### Concise Control Flow with if let and let...else
+The if let is combination of if and let into a less verbose way to handle values that match one pattern while ignoring the rest. 
+``` rust
+let config_max = Some(3u8);
+match config_max {
+    Some(max) => println!("The maximum is configured to be {max}");
+}
+```
+We can make this shorter using if let.
+``` rust
+let config_max = Some(3u8);
+if let Some(mx) = Config_max {
+    println!("The maximum is configured to be {max}.");
+}
+```
+The syntax if let takes a pattern and an expression separated by an equal sign. It works the same way as a match, where the expression is given to the match and the pattern is its first arm. In this case, the pattern is Some(max), and the max binds to the value inside the Some. We can then use the max in the body of the if let block in the same way we used max in the corresponding match arm. The code in the if let block only runs if the value matches the pattern. 
+Usage of if let is basically less typing, less indentation and less boilerplate code. We also lose the exhaustive checking match enforces that ensures that you are not forgetiing to handle any cases. 
+If let is basically simpler syntax for match that runs code when the value matches one pattern and ignores all other values. 
+We can also use else with an if let. The block of code that goes with the else is same as the one that goes with '_' case in the match expression. 
+``` rust
+// Using match expression
+let mut count = 0;
+match cartoon {
+    Cartoon::Pokemon(pokecards) => println!("Pokemon cards {pokecards:?}"),
+    _ => count+=1,
+}
+
+// Using if let and else expression
+let mut count = 0;
+if let Cartoon::Pokemon(pokecard) = cartoon {
+    println!("Pokemon cards {pokecards:?}");
+} else {
+    count += 1;
+}
+```
+
+Further improvement 
+``` rust
+impl PokemonCard {
+    fn existed_in(&self, year: u16) -> bool {
+        PokemonCard::Normal => year >= 1917,
+        PokemonCard::Epic => year>= 1947,
+    }
+}
+
+// Now use if let to match 
+
+fn describe_pokemon_card(card: Cartoon) -> Option<String> {
+    if let Cartoon::Pokemon(card_type) = card {
+        if card_type.existed_in(1905) {
+            Some(format!("{card_type:?} is pretty old."))
+        } else {
+            Some(format!("{card_type:?} is relatively new."))
+        }
+    } else {
+        None
+    }
+}
+```
+Let's utilize the fact that expressions produce a value because its hard to follow up branch wise. 
+
+``` rust
+fn describe_pokemon_card(card: Cartoon) -> Option<String> {
+    let card_type = if let Cartoon::Pokemon(card_type) = card {
+        state
+    } else {
+        return None;
+    };
+    if card_type.existed_in(1905) {
+        Some(format!("{card_type:?} is pretty old."))
+    } else {
+        Some(format!("{card_type:?} is relatively new."))
+    }
+}
+```
+To make this pattern nicer to expresss, Rust has let..else. The let...else syntax takes the pattern on the left side and an expression on the right, very similar to if let, but it does not have an if branch, only an else branch. If the pattern matches, it will bind the value from the pattern in the outer scope and if it does not match then the program will flow into the else arm. 
+``` rust
+fn describe_pokemon_card(card: Cartoon) -> Option(String) {
+    let Cartoon::Pokemon(cardtype) = card else {
+        return None;
+    };
+    if cardtype.existed_in(1905) {
+        Some(format!("{cardtype:?} is pretty old."))
+    } else {
+        Some(format!("{cardtype:?} is new relatively."))
+    }
+}
+```
+
+#### Summary 
+We created custom types using enums and saw where we can use structs and where to use enums. We also saw the standard library's Option<T> type that we use to prevent errors. We saw how to use match or if let to extract values from enum depending on how many cases are required, we also saw let..else. 
+
+
