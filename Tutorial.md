@@ -1318,5 +1318,47 @@ Ex: You access the brocolli, we need to use 'crate::garden::vegetables::brocolli
 
 
 #### Grouping Related Code in Modules
+Modules let us organize code within a crate for readability and easy reuse. Modules also allow us to control privacy of items because code within module is privacy by default. 
 
+Lets learn by implementing,
 
+``` powershell
+cargo new restaurant --lib
+```
+
+``` rust
+mod front_end {
+    mod hosting {
+        fn add_to_waitlist() {}
+        fn seat_at_table() {}
+    }
+
+    mod serving {
+        fn take_order() {}
+        fn serve_order() {}
+        fn take_payment() {}
+    }
+}
+```
+Modules body goes inside curly brackets. Inside modules, we can place other modules, modules can also hold definitions for other items, such as structs, enums, constants, etc.
+Modules make code readable and easy to navigate for programmers. 
+
+Also, src/main.rs and src/lib.rs are called crate roots. The reason for their name is that the contents of either of these two files form a module named crate at the root of the crate's module structure, known as module tree.
+
+crate
+|__ front_end
+        |__ hosting
+            |__ add_to_wait_list
+            |__ seat_at_table
+        |__ serving
+            |__ take_order
+            |__ serve_order
+            |__ take_payment
+
+Modules defined on the same module are called sibling. Ex : Hosting anf serving. Also Hosting and serving are childern of front_end module aka front_end module is the parent of hosting and serving modules. The whole tree is rooted at module called crate.
+
+#### Paths for referring to an item in the Module Tree
+We need path to navigate in the module tree. There are two paths : 
+1. Absolute Path : Full path starting from crate root. For code from an external crate, the absolute path begins with the crate name, and for code from the current crate, it starts with the literal crate.
+
+2. Relative Path :  
