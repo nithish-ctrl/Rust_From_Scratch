@@ -1361,4 +1361,22 @@ Modules defined on the same module are called sibling. Ex : Hosting anf serving.
 We need path to navigate in the module tree. There are two paths : 
 1. Absolute Path : Full path starting from crate root. For code from an external crate, the absolute path begins with the crate name, and for code from the current crate, it starts with the literal crate.
 
-2. Relative Path :  
+2. Relative Path : Starts from the current module and uses Self, super or an identifier in the current module.
+
+Both absolute and relative paths are followed by one or more identifiers separated by double colons (::).
+
+Now lets try to access our module from restaurant folder and also learn more about pub.
+``` rust
+mod front_end {
+    mod hosting {
+        fn add_to_waitlist() {}
+    }
+}
+pub fn seat_at_table() {
+        // Absolute path
+        crate::front_end::hosting::add_to_waitlist();
+
+        // Relative path
+        front_end::hosting::add_to_waitlist();
+    }
+```
