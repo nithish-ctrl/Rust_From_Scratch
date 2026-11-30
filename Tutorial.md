@@ -167,7 +167,7 @@ The file for this is 'Shadow_Lord'.
 Enum Definition : 
 ``` rust 
 enum CharacterClass {
-    warrior = 1,
+    Warrior = 1,
     Mage,
     Rogue,
 }
@@ -1288,3 +1288,35 @@ Cargo follows a convention that src/main.rs is the crate root of a binary crate 
 So, if a package contains src/main.rs then it has only binary crate, if a package contains src/main.rs and src/lib.rs, it has two crates: a binary crate and a library, both with the same name as the package. A package can have multiple binary crated by placing files in the srs/bin directory. Each file will be a separate binary crate. 
 
 #### Control Scope and Privacy with Modules
+Paths allows us to name paths. The use keyword brings a path into scope and the pub keword to make items public. 
+
+##### Module Cheat Sheet
+1. Start from the crate root : When compiling crate, the compiler first looks in the crate root file.
+
+2. Declaring modules : In the crate root file, we can declare new modules. 
+``` bash
+mod garden
+```
+mod garden to create new modules, the compiler will look for the module's code in these places : 
+- Inline, within the curly brackets that replace the semicolon following mod garden.
+- In the file, src/garden.rs
+- In the file, src/garden/mod.rs
+
+3. Declaring submodules : In any file other than the crate root, we can declare sumodules. 
+mod vegetables in src/garden to create new sub modules, the compiler will look for the module's code in these places : 
+- Inline, within the curly brackets that replace the semicolon following mod garden.
+- In the file, src/garden/vegetables.rs
+- In the file, src/garden/vegetables/mod.rs
+
+4. Paths to code in modules :  Once a module is part of our crate, we can refer to code in that module from anywhere else in the same crate, as long as the privacy rules allow, using the path to the code. 
+Ex : brocolli type in the garden vegetables module can be found at crate::garden::vegetables::brocolli
+
+5. Private vs Publis : Code within a module is private from its parent module by default. To make the module public, declare it with pub mod instead of mod. To make items within a public module public as well, use pub before its declarations. 
+
+6. The use keyword : Within a scope, the use keywords creates shortcuts to items to reduce repetition of long paths. 
+Ex: You access the brocolli, we need to use 'crate::garden::vegetables::brocolli' everytime. Instead we can do 'use crate::garden::vegetables::brocolli' and then just use 'brocolli' to make use of that scope. 
+
+
+#### Grouping Related Code in Modules
+
+
