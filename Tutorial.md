@@ -1256,3 +1256,35 @@ fn describe_pokemon_card(card: Cartoon) -> Option(String) {
 We created custom types using enums and saw where we can use structs and where to use enums. We also saw the standard library's Option<T> type that we use to prevent errors. We saw how to use match or if let to extract values from enum depending on how many cases are required, we also saw let..else. 
 
 
+## Packages, Crates and Modules 
+We will writing a lot of code and it will be hard to organize them. We will use muliple modules and multiple files too. A package can contain multiple binary crates and optionally one library crate. As package grows, we can extract parts into separate crates that become external dependencies. Once we have implemented our operation, other code can call our code via its public interface without having to know its implementation details. We can define public and private parts which is encapsulation. 
+There is module system to help us manage code and manage names in each scope. This module system consists of : 
+1. Packages - Cargo feature that lets you build, test and share crates.
+2. Crates - Tree of modules that produces a library or executables.
+3. Modules and use - Lets us control the organisation, scope, and privacy of paths.
+4. Paths - Way of naming an item, such as struct, function, or module.
+
+#### Packages and Crates
+A crate is the smallest amount of code that the rust compiler considers at a time. A crate can come in two forms : 
+1. A binary crate
+2. A library crate,
+Binary crates are programs we can compile to an executable that we can run, such as a command line program or a server. Each must have a function called main that defines what happens when the executable runs. 
+Library crates dont have a main function, they dont compile to an executable. They define functionality inteded to be shared with multiple projects. 
+Ex : rand crate
+Most of the time, when we use crate we mean library crate as we use them interchangeability. 
+
+The crate root is a source file that the rust compiler starts from the makes up the root module of your crate. 
+
+A package is a bundle of one or more crates that provide a set of functionality. A package contains a Cargo.toml file that describes how to build those crates. Cargo is actually a package that contains the binary crate for the command line tool we've been using to build your code. A cargo package also contains a lib crate that the binary crate depends on. Other projects can depend on the Cargo library crate to use the same logic the Cargo command line uses.
+
+A package can contain as much binary crates as we like but at most only one library crate. A package must contain at atleast at one crate, whether that's a library or binary crate. 
+``` bash
+cargo new my-project
+
+ls my-project
+```
+Cargo follows a convention that src/main.rs is the crate root of a binary crate with the same name as the package. Similarly, Cargo knows that if the package directory contains src/lib.rs, the package contains a library crate with the same name as the package, and src/lib.rs is its crate root. Cargo passes the crate root files to rustc to build the library or binary. 
+
+So, if a package contains src/main.rs then it has only binary crate, if a package contains src/main.rs and src/lib.rs, it has two crates: a binary crate and a library, both with the same name as the package. A package can have multiple binary crated by placing files in the srs/bin directory. Each file will be a separate binary crate. 
+
+#### Control Scope and Privacy with Modules
