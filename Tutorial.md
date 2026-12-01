@@ -1616,3 +1616,31 @@ for (key, value) in &scores {
 }
 ```
 #### Managing ownership in Hash Maps
+For types that implement copy trait like i32, the values are copied into the hash map. For owned values like String, the values will be moved and the hash map will be the ownerof those values. 
+``` rust
+use std::collections::HashMap;
+
+let field_name = String::from("Fav Color");
+let field_value = String::from("Black");
+
+let mut map = HashMap::new();
+map.insert(field_name, field_value);
+// field_name and field_value are invalid at this point. 
+```
+If we insert references to values into the hash map, the values wont be moved into the hash map. The values that reference point to must be valid for at least as long as the hashmap is valid.
+
+#### Updating the Hash Map
+Although the number of keys and value pairs is growable, each unqiue key can only have one value associated with it at a time (but not vice versa).
+We have to handle some cases while we update data :
+
+##### Overwriting a value
+If we insert a key and a value into a hash map and then insert that same key with a different value, the value associated with the key will be replaced.
+``` rust
+use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Blue"), 25);
+println!("{scores:?}"); // We will get {"Blue" : 25}
+```
+##### Adding a key and value only if a key isn't present
