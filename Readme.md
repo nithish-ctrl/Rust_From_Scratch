@@ -28,3 +28,14 @@ I will also code some optimizers we generally use in deep learning in rust to ge
 6. Functions
 7. Optimizers
 
+## Concepts covered 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
