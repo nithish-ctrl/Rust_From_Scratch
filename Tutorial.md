@@ -1545,4 +1545,16 @@ We cannot index parts of the String using a indexing syntax. Rust Strings does n
 #### Internal Representation
 A String is a wrapper over a Vec<u8>. For a normal language like english the bytes stored can correlate with the length of the elements. But when we use complex letters then the bytes stored would be different, as each unicode scalar value in a string can take more than one byte of storage. The index into the string's byte will not always coorelate to a valid Unicode scalar value. Since, returning a byte value instead of the element of the String, Rust does not compile this code to prevent errors and confusion. 
 
-#### Bytes, Scalar Values and Graphene Clustes.
+#### Bytes, Scalar Values and Graphene Clusters 
+For UTF-8, there are actually three relevant ways to look at strings from Rust's perspective: as bytes, scalar values, and grapheme clusters (closest thing to what we would call letters).
+Bytes - how computers store this data
+Scalar - Unicode scalar values which are Rust's char type.
+Grapheme - This would take the letters as the way they are in human language.
+
+This is also one more reason rust doesn't allow us to index strings. 
+
+#### Slicing Strings 
+Indexing into a string is often a bad idea because its not clear what the return type of the string indexing operation should be: a byte value, a character, a grapheme cluster, or a string slice. So rust asks us to be more specific. We use a range inside the [] to create a string slice containing particular bytes.
+If we try to slice only part of a character's bytes, rust would panic at runtime in the same way as if an invalid index were accessed in a vector.
+
+We should use caution when creating string slices with ranges, because doing so can crash your program.
