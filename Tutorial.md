@@ -1384,3 +1384,82 @@ pub fn seat_at_table() {
 Annotated the remaining in the tab, will add them from page 169-187 in tab notes.
 
 ## Collections
+Rust's standard library includes a number of very useful data structures called collections. Collections can contain multiple values. Unlike the built-in array and tuple types, the data these collections point to is stored on the heap, which means the amount of data does not need to be known at compile time abd can grow or shrink as program runs. 
+Three collections often used :
+1. Vector - store variable number of values next to each other in memory.
+2. String - collections of characters
+3. Hashmap - associate a value with a specific key. Its a particular implementation of the more general data structure called a map.
+
+### Sorting List of values with vectors 
+Vectors store variable number of values next to each other in memory, and vectors can only store values of the same type.
+``` rust
+// Definition 
+let v: Vec<i32> = Vec::new();
+```
+This is type annotation we use to create a vector when we dont have the values yet.
+``` rust
+let v = vec![1, 2, 3];
+```
+This is when we know the values, we dont have to specify the type. The default integer type is i32. 
+
+``` rust
+// updating a vector 
+let mut v = Vec::new();
+v.push(5);
+v.push(6);
+v.push(7);
+v.push(8);
+
+// Reading elements of vectors 
+// 1. Via indexing
+// 2. Using the get method
+
+let v = vec![1, 2, 3, 4];
+let third: &i32 = &v[2];
+
+let third: Option<&i32> = v.get(2);
+match third {
+    Some(third) => println!("The third element is {third}."),
+    None => println!("There is no third element."),
+}
+```
+The indexing method would panic for a index that does not exist while get method returns None without panic for an index method that does not exist.
+
+We cant use mutable ref and immutable ref in the same scope, that holds true for vector as well. 
+``` rust
+let mut v = vec!([1, 2, 3, 4]);
+let first = &v[0];
+v.push(7);
+```
+This raises an error since referencing an element is immutable ref and pushing requires a mutable reference. Because thats how vectors work, they store values right next to each other in memory, adding a new element onto the end of the vector might require allocating new memory and copying the old elements to the new space. If there is'nt enough room to put all elements next to each other where the vector is currently stored. In that case, the reference to the first element would be pointing to deallocated memory. The borrowing rules prevent programs from ending up in that situation.
+
+``` rust
+// Iterating over the vallues in a vector
+let v = vec![100, 32, 57];
+for i in &v {    // using immutable reference to access each element in a vector
+    println!("{i}");
+}
+
+// We can also iterate over mutable references to each element in mutable vector in order to make changes to all elements.
+let v = vec![100, 32, 57];
+for i in &mut v {
+    *i += 50;
+}
+```
+We have use the dereferencing operator to get the value in i before we can use the += operator. 
+
+In both the cases, trying to insert or remove raises an error since reference of the for loop prevents simultaneous modification of the whole vector. 
+
+#### Using an Enum to store multiple types 
+Since only same data types can be stored inside a vector, we can use enum whose various variants are defined under the same enum type. So when we need one type to represent elements of different types, we can define and use an enum. 
+
+#### Dropping a vector drops its elements
+A vector is freed when it goes out of scope. 
+``` rust
+{
+    let v = vec![2, 4, 6, 8];
+} // v goes out of scope and is freed here.
+```
+When a vector gets dropped, all its contents gets dropped. The references of the vectors are also valid only till the vector itself is valid. 
+
+### Storing UTF-8 encoded text with Strings
