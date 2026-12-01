@@ -1380,3 +1380,7 @@ pub fn seat_at_table() {
         front_end::hosting::add_to_waitlist();
     }
 ```
+
+Annotated the remaining in the tab, will add them from page 169-187 in tab notes.
+
+## Collections
