@@ -1573,4 +1573,46 @@ for c in "some_string".bytes(){
 Note that valid Unicode sclar values maybe made up of more than 1 byte.
 
 
-### 
+### Storing Keys with associated values in Hash Maps
+The type Hashmap<K,V> stores a mapping of keys of type K to values of type V using a hashing function, which determines how it places these keys and values into memory.
+Hash maps are useful when we want to look up data not by using an index, as we can with vectors, but by using a key that can be of any type.
+
+#### Creating a New Hash Map
+We can create one with new and add elements with insert.
+``` rust
+use std::collections::Hashmap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Red"), 20);
+```
+There is no built in macro to construct them. 
+Just like vectors, hash maps store their data on the heap. Like vectors, hashmaps are homogeneous: All of the keys must have the same type, and all of the values must have the same type. 
+
+#### Accessing Values in a Hash Map 
+We can get a value out of the hashmap by providing its key to the get mmethod. 
+``` rust
+use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Red"), 20);
+
+let team_name = String::from("Blue");
+let score = scores.get(&team_name).copied().unwrap_or(0);
+```
+The get method returns an option<&V>. If there's no value for that key in the hashmap, get will return None. This program handles the Option by calling copied to get an Option<i32> rather than an Option<&i32>, then unwrap_or to set score to 0 if scores doesn't have an entry for the key.
+
+We can iterate over each key-value pair in a hashmap in a similar manner as we do with vector, using a for loop.
+``` rust
+use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Red"), 20);
+
+for (key, value) in &scores {
+    println!("{key} : {value}");
+}
+```
+#### Managing ownership in Hash Maps
