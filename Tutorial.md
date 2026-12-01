@@ -1644,3 +1644,19 @@ scores.insert(String::from("Blue"), 25);
 println!("{scores:?}"); // We will get {"Blue" : 25}
 ```
 ##### Adding a key and value only if a key isn't present
+If the key does exist in the hash map, the existing value should remain the way it is and if key does not existm insert it and a value for it. Hash maps have a special API called entry that takes the key you want to check as a parameter. The return value of the entry method is an enum called Entry that represents a value that might or might not exist. 
+
+``` rust
+use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 20);
+
+scores.entry(String::from("Yellow")).or_insert(50);
+scores.entry(String::from("Blue")).or_insert(50);
+
+println!("{scores:?}"); // Prints : {"Yellow" : 50, "Blue" : 10};
+```
+The or_insert method on Entry is defined to return a mutable reference to the value for the corresponding Entry key if that key exists, and if not, it inserts the parameter as the new value for this key and returns a mutable reference to the new value. 
+
+##### Updating a Value based on the Old Value.
