@@ -1,4 +1,6 @@
 use std::io;
+use std::collections::HashMap;
+
 fn main() {
     // Vector 
     //Definition
@@ -41,6 +43,8 @@ fn main() {
     println!("The list of numbers are : {num_list:?}");
     println!("Pushing is done successfully.");
 
+    num_list.sort();
+    
     let mid = count/2;
     if count % 2 == 0 {
         let median = ((num_list[mid-1] + num_list[mid])) as f64/2.0;
@@ -48,6 +52,7 @@ fn main() {
     } else {
         println!("The median of the the given list is : {}", num_list[mid] as f64);
     }
+
 
     /* 
     Exercise - 2
