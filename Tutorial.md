@@ -1659,4 +1659,36 @@ println!("{scores:?}"); // Prints : {"Yellow" : 50, "Blue" : 10};
 ```
 The or_insert method on Entry is defined to return a mutable reference to the value for the corresponding Entry key if that key exists, and if not, it inserts the parameter as the new value for this key and returns a mutable reference to the new value. 
 
-##### Updating a Value based on the Old Value.
+##### Updating a Value based on the Old Value
+Another common use case for hash maps is to look up a key's value and then update it based on the old value. 
+``` rust
+use std::collections::HashMap;
+
+let text = "Hello world wonderful world";
+let mut map = HashMap::new();
+
+for word in text.split_whitespace() {
+    let count = map.entry(word).or_insert(0);
+    *count += 1;
+}
+println!("{map:?}");
+```
+The split_whitespace method returns an iterator over subslices, separated by whitespace, of the value in text. The or_insert method returns a mutable reference (&mut V) to the value of the specified key. Here we store that mutable reference in the count variable, so in order to assign that value, we must first dereference count using the asterisk(*). The mutable reference goes out of scope at the end of the for loop, so all of these changes are safe and allowed by borrowing rules. 
+
+#### Hashing Functions
+By default, HashMap uses a hashing function called SipHash that can provide resistance to denial-of-service (DoS) attacks involving hash tables. This is not the fastest hashing algorithm available, but the trade-off for better security that comes with the drop in performace is worth it. If we profile our code and find that the default hash function is too slow for your purposes, we can switch to another function by specifying a different hasher. A hasher is a type that implements the BuildHasher trait. 
+
+#### Summary
+-- Contains some exercises to learn the three collections --
+Questions are done in the collections file.
+
+
+## Error Handling
+-- Highlighted and studied from tab -- 
+- Types of Error 
+- Where to use what 
+- A bit about file handling 
+- a lot more, etc
+
+
+## Generic Types, Traits and Lifetimes
