@@ -116,7 +116,7 @@ This gives an error because we need to pass the mutable reference and not the st
 io.stdin().read_line(&mut name);
 ```
 
-We can a expect to reply when a error pops up. 
+We can add an expect to reply when a error pops up. 
 
 ``` rust
 use std::io; 
@@ -336,7 +336,7 @@ while unlocked.len() < 5 {
     data = map[x as usize][y as usize];
 
     let pokemon = match PokemonClass::from_u8(data){
-        some(pokemon) => pokemon,
+        Some(pokemon) => pokemon,
         None => {
             println!("No character found at this position.");
             continue;
@@ -651,7 +651,7 @@ Since the function parameter and the struct field names are exactly the same, we
 ``` rust
 fn make_user(email : String, username: String) -> User {
     User {
-        active : True,
+        active : true,
         username, 
         email, 
         sign_in_count: 1,
@@ -815,10 +815,10 @@ fn main(){
 }
 ```
 
-dbg! returns ownership of the experssion's value, thw width field will get the same value as if we didn't have the dbg! call. We dont want dbg! to take ownership of rect1, so we use a reference to rect1 in the next call. 
+dbg! returns ownership of the experssion's value, the width field will get the same value as if we didn't have the dbg! call. We dont want dbg! to take ownership of rect1, so we use a reference to rect1 in the next call. 
 
 #### Methods 
-Methods are similar to functions, we use fn keyword and a name, they can have parameters and return value and they contain some code that's run when the method is called somewhere else. Unlike functions, methods are defined within contnext of a struct (or an enum or a trait object) and their first parameter is always self which represents the instance of the strict the method is being called on. 
+Methods are similar to functions, we use fn keyword and a name, they can have parameters and return value and they contain some code that's run when the method is called somewhere else. Unlike functions, methods are defined within context of a struct (or an enum or a trait object) and their first parameter is always self which represents the instance of the strict the method is being called on. 
 
 ``` rust 
 #[derive(Debug)]
@@ -1081,7 +1081,7 @@ Match has two arms : Pattern and Code. The first arm here has a pattern and the 
 We can use curly braces on the code part if its multiple lines of code. 
 
 #### Patterns that bind to values
-Match can bind the parts of the values that match the pattern, this is how we extract values out of enum variants. We can make the variabt if enum hold data. 
+Match can bind the parts of the values that match the pattern, this is how we extract values out of enum variants. We can make the variant if enum hold data. 
 
 ``` rust
 #[derive(Debug)]
@@ -1139,7 +1139,7 @@ fn add_fancy_hat() {}
 fn remove_fancy_hat() {}
 fn move_player(num_spaces: u8) {}
 ```
-Every pther possible value, the pattern is the variable we've chosen to name other. The code that runs for the other arm uses the variable by passing it to the move_player function. The catch-all pattern meets the requirement that match must be exhaustive. We have to catch-all arm last because the patterns are evaluated in order. If we put catch-all arm before, other arms would never run, so rust will warn us. 
+Every other possible value, the pattern is the variable we've chosen to name other. The code that runs for the other arm uses the variable by passing it to the move_player function. The catch-all pattern meets the requirement that match must be exhaustive. We have to catch-all arm last because the patterns are evaluated in order. If we put catch-all arm before, other arms would never run, so rust will warn us. 
 Rust also has a pattern we can use for catch-all, '_' is a special pattern that matches any value and does not bind to that value. 
 ``` rust
 let dice_roll = 9;
@@ -1174,7 +1174,7 @@ match config_max {
 We can make this shorter using if let.
 ``` rust
 let config_max = Some(3u8);
-if let Some(mx) = Config_max {
+if let Some(max) = Config_max {
     println!("The maximum is configured to be {max}.");
 }
 ```
@@ -1269,7 +1269,7 @@ A crate is the smallest amount of code that the rust compiler considers at a tim
 1. A binary crate
 2. A library crate,
 Binary crates are programs we can compile to an executable that we can run, such as a command line program or a server. Each must have a function called main that defines what happens when the executable runs. 
-Library crates dont have a main function, they dont compile to an executable. They define functionality inteded to be shared with multiple projects. 
+Library crates dont have a main function, they dont compile to an executable. They define functionality intended to be shared with multiple projects. 
 Ex : rand crate
 Most of the time, when we use crate we mean library crate as we use them interchangeability. 
 
