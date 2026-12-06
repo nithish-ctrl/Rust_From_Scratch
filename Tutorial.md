@@ -1471,7 +1471,7 @@ String literals are stored in the program's binary and are therefore string slic
 The String type provided by Rust's std lib rather than coded into the core language, is a growable, mutable, owned, UTF-8 encoded string type. Both the String and string slices are UTF-8 encoded. 
 
 #### Creating a new string 
-Many operation of the Vec<T> are available with String as well because String is actually implemented as a wrapper around the vector of btes with some extra guarantees, restrictions, and capabilities. 
+Many operation of the Vec<T> are available with String as well because String is actually implemented as a wrapper around the vector of bytes with some extra guarantees, restrictions, and capabilities. 
 ``` rust
 // Create a new, empty string
 let mut s = String::new();
@@ -1547,9 +1547,9 @@ A String is a wrapper over a Vec<u8>. For a normal language like english the byt
 
 #### Bytes, Scalar Values and Grapheme Clusters 
 For UTF-8, there are actually three relevant ways to look at strings from Rust's perspective: as bytes, scalar values, and grapheme clusters (closest thing to what we would call letters).
-Bytes - how computers store this data
-Scalar - Unicode scalar values which are Rust's char type.
-Grapheme - This would take the letters as the way they are in human language.
+1. Bytes - how computers store this data
+2. Scalar - Unicode scalar values which are Rust's char type.
+3. Grapheme - This would take the letters as the way they are in human language.
 
 This is also one more reason rust doesn't allow us to index strings. 
 
@@ -1570,7 +1570,7 @@ for c in "some_string".bytes(){
     println!("{c}");
 }
 ```
-Note that valid Unicode sclar values maybe made up of more than 1 byte.
+Note that valid Unicode scalar values maybe made up of more than 1 byte.
 
 
 ### Storing Keys with associated values in Hash Maps
@@ -1590,7 +1590,7 @@ There is no built in macro to construct them.
 Just like vectors, hash maps store their data on the heap. Like vectors, hashmaps are homogeneous: All of the keys must have the same type, and all of the values must have the same type. 
 
 #### Accessing Values in a Hash Map 
-We can get a value out of the hashmap by providing its key to the get mmethod. 
+We can get a value out of the hashmap by providing its key to the get method. 
 ``` rust
 use std::collections::HashMap;
 
@@ -1616,7 +1616,7 @@ for (key, value) in &scores {
 }
 ```
 #### Managing ownership in Hash Maps
-For types that implement copy trait like i32, the values are copied into the hash map. For owned values like String, the values will be moved and the hash map will be the ownerof those values. 
+For types that implement copy trait like i32, the values are copied into the hash map. For owned values like String, the values will be moved and the hash map will be the owner of those values. 
 ``` rust
 use std::collections::HashMap;
 
@@ -1644,7 +1644,7 @@ scores.insert(String::from("Blue"), 25);
 println!("{scores:?}"); // We will get {"Blue" : 25}
 ```
 ##### Adding a key and value only if a key isn't present
-If the key does exist in the hash map, the existing value should remain the way it is and if key does not existm insert it and a value for it. Hash maps have a special API called entry that takes the key you want to check as a parameter. The return value of the entry method is an enum called Entry that represents a value that might or might not exist. 
+If the key does exist in the hash map, the existing value should remain the way it is and if key does not exist insert it and a value for it. Hash maps have a special API called entry that takes the key you want to check as a parameter. The return value of the entry method is an enum called Entry that represents a value that might or might not exist. 
 
 ``` rust
 use std::collections::HashMap;
