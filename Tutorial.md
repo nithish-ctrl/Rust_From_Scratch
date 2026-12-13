@@ -1690,5 +1690,4 @@ Questions are done in the collections file.
 - A bit about file handling 
 - a lot more, etc
 
-
 ## Generic Types, Traits and Lifetimes
