@@ -1692,3 +1692,6 @@ Questions are done in the collections file.
 
 ## Generic Types, Traits and Lifetimes
 -- Will cover and highlight in the notes -- 
+
+
+##
