@@ -1691,7 +1691,10 @@ Questions are done in the collections file.
 - a lot more, etc
 
 ## Generic Types, Traits and Lifetimes
--- Will cover and highlight in the notes -- 
+-- Covered and highlight in the notes -- 
 
 
-##
+## Writing Automated Tests
+-- Covered and highlighted in the notes --
+
+## An I/O Project: Building a Command Line Program
