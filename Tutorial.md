@@ -1698,3 +1698,16 @@ Questions are done in the collections file.
 -- Covered and highlighted in the notes --
 
 ## An I/O Project: Building a Command Line Program
+We will try making the command line search tool grep (globally search a regular expression and print). grep takes a string and a file path as arguments, it reads the file and looks for the string and find the lines containing the string and print those lines. 
+
+### Accepting Command Line Arguments 
+We will use std::env::args - returns an iterator of the command line arguments passed to minigrep. 
+
+``` rust
+use std::env;
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    dbg!(args);
+}
+```
