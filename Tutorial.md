@@ -1711,3 +1711,58 @@ fn main() {
     dbg!(args);
 }
 ```
+
+Note that std::env::args will panic if any argument contains invalid Unicode. If your program needs to accept arguments containing invalid Unicode, use std::env::args_os instead. That function returns an iterator that produces OsString values instead of String values. We’ve chosen to use std::env::args here for simplicity because OsString values differ per platform and are more complex to work with than String values.
+
+### Saving theargument values in variables 
+
+``` rust
+use std::env;
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+
+    let query = &args[1];
+    let file_path = &args[2];
+
+    println!("Searching for {query}");
+    println!("In file {file_path}");
+}
+```
+
+### Reading a File 
+We will add the functionality to read the file specified in the file_path argument. 
+Make a text file and add some text to it. 
+And the code to read the file. 
+
+``` rust
+use std::env;
+use std::fs;
+
+fn main() {
+    println!("In file {file_path}");
+
+    let contents = fs::read_to_string(file_path)
+        .expect("Should have been able to read the file");
+
+    println!("With text: \n{contents}");
+}
+```
+
+We need std::fs to handle files. The fs::read_to_string takes the file_path, opens that file, and returns a value of type std::io::Result<String> that contains the file's contents.
+
+### Refactoring to Improve Modularity and Error Handling
+
+The functions takes too much functionality right now, lets break it into parts and separate functionality in such a way that each function is responsible for one task.
+
+#### Separating Concers in Binary Project 
+Since the main functions starts getting large, we will separate concerns of a binary program.
+1. Split program into a main.rs file and lib.rs file and move the program logic to lib.rs
+2. As long as the command line parsing logic is small, it can remain in the main function. 
+3. When the command line logic starts getting complicated, we will extract it from the main function into other functions or types. 
+
+The main function will be used for 
+1. Calling the command line parsing logic with argument values. 
+2. Setting up any other configuration
+3. Calling a run function in lib.rs
+4. Handling the error if run returns an error. 
